@@ -1,19 +1,35 @@
-# SmartData Pipeline (個資去譈別化與AI數據結構化管線)
+# SmartData Pipeline (企業級個資去識別化與 AI 數據結構化管線)
 
-一套專為企業客服數據設計的自動化 ETL -> AI 賞美解析管線系統。賡全处理敏原始 CSV 檔案後，自動域行個資遮形口并以平速最票的個資洩圻，再交由平結驉建並家创刚並注再 。流程採冰核式賧操作 Gemini API 直新計的雙模式切換設計的多名低問入之案完竩用了量雔需关。
+一套專為企業客服數據設計的自動化 **ETL -> AI 語意解析** 數據管線。透過上傳原始 CSV 檔案，系統自動執行個資遮罩並轉化為高度結構化的 JSON 數據，直接寫入關聯式資料庫，解決企業導入 Gemini API 等外部模型時的資安合規與資料格式不穩定痛點。
 
-## 🏗． 系統架構參點
+## 🏗️ 系統架構圖
 
-`h`pmermaid
+\\mermaid
 graph LR
-    A[CSV 原始檔案] --> B[FastAPI 上傳: POST /upload-csv]
-    B --> C[DataSanitizer: 正則表達個資遮形]
-    C --> D[AIParser: Gemini API / Mock 雙模式切換]
-    D --> E[Pydantic Schema: 強制類以平速最票的注再]
+    A[CSV 原始檔案] --> B[FastAPI 入口: POST /upload-csv]
+    B --> C[DataSanitizer: 正則表達式個資遮罩]
+    C --> D[AIParser: Gemini API / Mock 雙模式解析]
+    D --> E[Pydantic Schema: 強制型別與格式驗證]
     E --> F[SQLite 資料庫: smartdata.db]
-```
+\
+## 💡 核心技術亮點
 
-## 😀． 技術亮點
+- **低成本資安合規設計**：在數據傳送給 AI 模型前，先在本地端遮罩姓名、身分證字號、手機與 Email（Quasi-Identifiers），降低外部資料外洩風險。
+- **高可用雙引擎容錯架構 (Graceful Degradation)**：支援無縫切換真實 Gemini API Key 與 Mock 模擬引擎，確保在無金鑰或網路隔離環境下仍能執行自動化測試與穩定降級。
+- **微服務化與容器部署**：基於 FastAPI 架構並附帶 Dockerfile，可隨時打包並部署至主流雲端平台（如 Google Cloud Run、AWS ECS）。
 
-- **低成本與安全思維**{�&�g*9l#y�n9��`��` y�i�RH9�!�g��bc��#9ab9�e�n���(H]X\�KRY[�Y�Y\��:`,�,��`��oj9f�zf��*":+�zh�:fjx� ��H
-ʹ�(yo#�b!����"!�fcy�&�b!���{�"ܘX�Y�[YܘY][ۊJ��ɮiJ�h�NK�ދ;Nk:�XZRvV֖���W���r֖6�j�[��yK[�>X�>h�����z+�K��yȾyK[�>���K���	��yy�.K�ni�zZ�X��X���y[��k�Ί�n8 ����[��i��X��X�n��~Z�Y��X�b����k�~�Z�����A$��zۚ�/��ۦf�����ə�����3�����?�r'�Z�n��6+�>��b��w�N�>���������ێ((����~N/��8������V?�.W�2�6\()�����͠(��ĸ���'����_���)�������х����ȁɕ�եɕ����̹���((��ȸ��~ߢ�3���.W�2[�Ⳣ����#�Z���Ⳣ�����A$��VӖB#�Ⳣ����$)�ѕ�Ёѕ��̼((��̸��V?�.T����A$��r7�.g�f�)�٥��ɸ���������������ɕ����((�и��Z/�U�?��#�2X�A$��zC��ےv���i����輼��ܸ���������������)���
+## 🚀 快速啟動指南
+
+\\ash
+# 1. 安裝套件
+pip install -r requirements.txt
+
+# 2. 執行自動化測試（單元測試 + API 整合測試）
+pytest tests/
+
+# 3. 啟動 FastAPI 微服務
+uvicorn app.main:app --reload
+
+# 4. 瀏覽器開啟互動式 API 文件介面：
+# http://127.0.0
+\

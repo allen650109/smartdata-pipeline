@@ -1,0 +1,20 @@
+smartdata-pipeline/
+├── app/
+│   ├── __init__.py
+│   ├── main.py              # FastAPI 應用程式進入點 (Sprint 3 實作)
+│   ├── core/
+│   │   └── config.py        # 環境變數與設定檔管理
+│   ├── services/
+│   │   ├── sanitizer.py     # [Sprint 1 重點] 資料清理與去識別化模組
+│   │   └── ai_parser.py     # [Sprint 2 重點] LLM 非結構化資料解析
+│   ├── models/
+│   │   └── schemas.py       # Pydantic 資料驗證模型
+│   └── db/
+│       └── database.py      # 資料庫連線設定 (Sprint 3 實作)
+├── tests/
+│   └── test_sanitizer.py    # [Sprint 1 驗證] 單元測試
+├── sample_data/
+│   └── raw_customers.csv    # 測試用的髒資料
+├── .env                     # 存放 API Key (記得加入 .gitignore)
+├── requirements.txt         # 專案依賴套件
+└── README.md
